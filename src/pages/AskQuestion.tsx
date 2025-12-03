@@ -140,14 +140,14 @@ const AskQuestion = () => {
                       <div className="flex items-center gap-2">
                         <DollarSign className="w-4 h-4 text-secondary" />
                         <span className="text-sm text-muted-foreground">Estimated Price:</span>
-                        <span className="font-bold text-secondary">${result.price}</span>
+                        <span className="font-bold text-secondary">₹{result.price}</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </Card>
 
-              <div>
+              {/* <div>
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <Users className="w-5 h-5" />
                   Matched Mentors ({result.matched?.length || 0})
@@ -172,7 +172,7 @@ const AskQuestion = () => {
                     </Card>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               <Card className="bg-accent/5 border-accent/20">
                 <div className="text-center">

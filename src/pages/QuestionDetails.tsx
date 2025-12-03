@@ -193,14 +193,30 @@ const QuestionDetails = () => {
       )}
 
       {/* Student view */}
+       {/* Student view */}
       {isStudent && (
         <div className="mb-6">
-          {question.status === "accepted" && question.meeting_link ? (
+          {question.status === "accepted" && (question.meeting_link || acceptedBy) ? (
             <Card className="p-4">
-              <p className="font-medium mb-2">A mentor has accepted your question</p>
-              <a href={question.meeting_link} target="_blank" rel="noreferrer">
-                <Button>Join Meeting</Button>
-              </a>
+              <p className="font-medium mb-2">
+                {question.mentor?.name
+                  ? <>Accepted by <strong>{question.mentor.name}</strong></>
+                  : <>A mentor has accepted your question</>}
+              </p>
+
+              {question.mentor?.subjects && question.mentor.subjects.length > 0 && (
+                <p className="text-sm mb-3 text-muted-foreground">
+                  Mentor subjects: { (Array.isArray(question.mentor.subjects) ? question.mentor.subjects.join(", ") : String(question.mentor.subjects)) }
+                </p>
+              )}
+
+              {question.meeting_link ? (
+                <a href={question.meeting_link} target="_blank" rel="noreferrer">
+                  <Button>Join Meeting</Button>
+                </a>
+              ) : (
+                <p className="text-sm text-muted-foreground">Meeting link not available yet.</p>
+              )}
             </Card>
           ) : (
             <Card className="p-4">
@@ -211,6 +227,7 @@ const QuestionDetails = () => {
           )}
         </div>
       )}
+
 
       <div>
         <Button variant="ghost" onClick={() => navigate(-1)}>Back</Button>
